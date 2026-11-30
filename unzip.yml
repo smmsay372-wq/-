@@ -1,0 +1,21 @@
+name: Extract ZIP File
+on:
+  push:
+    branches: [ "main" ]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ZIP
+        run: |
+          mkdir -p extracted
+          unzip -o archive.zip -d extracted
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add extracted
+          git diff --staged --quiet || (git commit -m "chore: extract archive.zip" && git push)
